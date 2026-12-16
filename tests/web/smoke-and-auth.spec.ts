@@ -1,6 +1,10 @@
 import { getSauceConfig } from '../../src/config/env.js';
 import { getPersona } from '../../src/config/personas.js';
-import { attachNetworkGuard, auditPageLayout } from '../../src/utils/network-guard.js';
+import {
+  attachNetworkGuard,
+  auditPageLayout,
+  stubThirdPartyTelemetry,
+} from '../../src/utils/network-guard.js';
 import { expect, test } from '../fixtures/app.fixture.js';
 
 test.describe('Smoke & authentication lifecycle', () => {
@@ -10,6 +14,7 @@ test.describe('Smoke & authentication lifecycle', () => {
     inventoryPage,
   }) => {
     const config = getSauceConfig();
+    await stubThirdPartyTelemetry(page);
     const guard = attachNetworkGuard(page, 2500);
 
     await loginPage.goto();

@@ -71,6 +71,16 @@ export function requirePresent<T>(value: T | null | undefined, label: string): T
   return value;
 }
 
+/**
+ * Intercepts SauceDemo's broken third-party Backtrace beacon (shipped with placeholder token=TOKEN)
+ * so external 401 telemetry noise does not mask real first-party HTTP or console errors.
+ */
+export async function stubThirdPartyTelemetry(page: Page): Promise<void> {
+  await page.route('https://events.backtrace.io/**', (route) =>
+    route.fulfill({ status: 204, body: '' }),
+  );
+}
+
 export async function auditPageLayout(page: Page) {
   // Wait for in-flight image fetches to settle so incomplete downloads are not misreported as broken.
   await page

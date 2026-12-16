@@ -77,7 +77,7 @@ jobs:
   deploy-report:
     name: Publish Playwright Report (GitHub Pages)
     needs: e2e-and-quality-gates
-    if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && needs.e2e-and-quality-gates.result == 'success' }}
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && needs.e2e-and-quality-gates.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
