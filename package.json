@@ -1,0 +1,31 @@
+{
+  "name": "saucedemo-qa-portfolio",
+  "version": "1.0.0",
+  "description": "End-to-end Playwright QA automation portfolio for Swag Labs (SauceDemo) covering POM architecture, unit math, accessibility, responsive geometry, CWV/memory budgets, chaos resilience, and security hygiene.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "check": "npm run typecheck && npm run lint && npm run test:unit",
+    "test": "playwright test",
+    "test:unit": "playwright test --project=unit",
+    "test:smoke": "playwright test tests/web/smoke-and-auth.spec.ts --project=desktop-chrome",
+    "test:e2e": "playwright test --project=desktop-chrome",
+    "test:cross-browser": "playwright test --project=desktop-chrome --project=desktop-firefox --project=desktop-webkit",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "test:security": "playwright test tests/security --project=desktop-chrome",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.0",
+    "@types/node": "^22.15.0",
+    "dotenv": "^16.5.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
